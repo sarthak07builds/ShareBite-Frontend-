@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShareBite | Community Food Donation Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand">ShareBite</a>
+      <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#recent-donations">Recent Pledges</a>
+        <button type="button" id="openFormBtnNav" class="btn btn-sm btn-primary">
+          Donate Food
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="heroSection" aria-labelledby="heroHeading">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="badge">Community Meal Relief</span>
+      <h1 id="heroHeading">Turn Surplus Meals Into Warm Plates</h1>
+      <p class="hero-subtitle">
+        Connect surplus kitchen food, events, and pantry staples with local volunteers
+        distributing fresh meals to unhoused and low-income neighbors.
+      </p>
+      <div class="hero-actions">
+        <button type="button" id="openFormBtnHero" class="btn btn-primary btn-lg">
+          Donate Food Now
+        </button>
+        <a href="#recent-donations" class="btn btn-ghost btn-lg">View Pledges</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="donationFormSection" class="form-section hidden" aria-live="polite">
+    <div class="container">
+      <div class="form-card">
+        <div class="form-header">
+          <div>
+            <h2>Submit a Food Donation</h2>
+            <p>Share food details so nearby volunteers can coordinate safe pickup.</p>
+          </div>
+          <button
+            type="button"
+            id="closeFormBtn"
+            class="close-btn"
+            aria-label="Close donation form"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="foodDonationForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="donorName">Your Name / Organization *</label>
+              <input
+                type="text"
+                id="donorName"
+                name="donorName"
+                placeholder="e.g., Asha Kitchen or Rohan Kulkarni"
+                required
+              />
+              <small class="error-msg" data-for="donorName"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneNumber">Contact Phone *</label>
+              <input
+                type="tel"
+                id="phoneNumber"
+                name="phoneNumber"
+                placeholder="e.g., +91 98765 43210"
+                required
+              />
+              <small class="error-msg" data-for="phoneNumber"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="foodCategory">Food Type *</label>
+              <select id="foodCategory" name="foodCategory" required>
+                <option value="">Select category</option>
+                <option value="Cooked Meals">Cooked Meals (Rice, Dal, Sabzi, Roti)</option>
+                <option value="Packaged & Dry Goods">Packaged &amp; Dry Goods</option>
+                <option value="Fruits & Vegetables">Fresh Fruits &amp; Vegetables</option>
+                <option value="Bakery & Snacks">Bakery &amp; Snacks</option>
+              </select>
+              <small class="error-msg" data-for="foodCategory"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="servingsCount">Estimated Servings / Quantity *</label>
+              <input
+                type="number"
+                id="servingsCount"
+                name="servingsCount"
+                min="1"
+                max="5000"
+                placeholder="e.g., 35"
+                required
+              />
+              <small class="error-msg" data-for="servingsCount"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="preparedTime">Prepared / Packed At *</label>
+              <input
+                type="datetime-local"
+                id="preparedTime"
+                name="preparedTime"
+                required
+              />
+              <small class="error-msg" data-for="preparedTime"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="pickupWindow">Available For Pickup Until *</label>
+              <input
+                type="time"
+                id="pickupWindow"
+                name="pickupWindow"
+                required
+              />
+              <small class="error-msg" data-for="pickupWindow"></small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="pickupLocation">Pickup Address &amp; Landmark *</label>
+              <input
+                type="text"
+                id="pickupLocation"
+                name="pickupLocation"
+                placeholder="Street, area, or landmark for volunteer pickup"
+                required
+              />
+              <small class="error-msg" data-for="pickupLocation"></small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="notes">Storage / Allergen Notes (Optional)</label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="3"
+                placeholder="e.g., Vegetarian, kept covered in insulated containers, contains nuts..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-checkbox">
+            <input type="checkbox" id="safetyConfirm" name="safetyConfirm" required />
+            <label for="safetyConfirm">
+              I confirm the food is safe, hygienic, and unspoiled at the time of listing.
+            </label>
+            <small class="error-msg full-width" data-for="safetyConfirm"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Food Pledge</button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+          </div>
+        </form>
+
+        <div id="formSuccessBanner" class="success-banner hidden" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="how-it-works" class="info-section">
+      <div class="container">
+        <h2>How It Works</h2>
+        <div class="cards-grid">
+          <article class="info-card">
+            <h3>1. Click &amp; List Surplus</h3>
+            <p>Enter your food type, approximate servings, freshness window, and pickup spot.</p>
+          </article>
+          <article class="info-card">
+            <h3>2. Volunteer Pickup</h3>
+            <p>Local food-rescue volunteers review active listings and coordinate timely collection.</p>
+          </article>
+          <article class="info-card">
+            <h3>3. Dignified Distribution</h3>
+            <p>Meals reach community kitchens, shelters, and people in need while still fresh.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="recent-donations" class="info-section alt-bg">
+      <div class="container">
+        <div class="section-header-row">
+          <h2>Recent Donation Pledges</h2>
+          <span id="pledgeCounter" class="counter-pill">2 active pledges</span>
+        </div>
+        <div id="pledgesList" class="pledges-grid">
+          <article class="pledge-card">
+            <div class="pledge-top">
+              <span class="pledge-tag">Cooked Meals</span>
+              <span class="pledge-servings">40 servings</span>
+            </div>
+            <h3>Annapurna Tiffin Service</h3>
+            <p class="pledge-meta">Pickup until <strong>18:30</strong> &bull; Near Station Road</p>
+            <p class="pledge-notes">Fresh veg khichdi and curd packed in sealed containers.</p>
+          </article>
+
+          <article class="pledge-card">
+            <div class="pledge-top">
+              <span class="pledge-tag">Fruits &amp; Vegetables</span>
+              <span class="pledge-servings">25 kg</span>
+            </div>
+            <h3>Green Basket Produce</h3>
+            <p class="pledge-meta">Pickup until <strong>17:00</strong> &bull; Market Lane</p>
+            <p class="pledge-notes">Bananas, potatoes, and tomatoes sorted and crate-packed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>ShareBite (Food Donation Portal)</p>
+      <button type="button" id="openFormBtnFooter" class="btn btn-sm btn-outline">
+        Donate Food
+      </button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
